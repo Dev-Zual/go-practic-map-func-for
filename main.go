@@ -17,6 +17,9 @@ func main() {
 	displayStudents(students)
 	average := getAverage(students)
 
+	highestMark := findHighestMark(students)
+
+	fmt.Println("highest mark", highestMark)
 	fmt.Println("Aerage number: ", average)
 
 }
@@ -36,5 +39,18 @@ func getAverage(students map[string]int) float64 {
 
 	average := sum / len(students)
 	return float64(average)
+
+}
+
+func findHighestMark(students map[string]int) int {
+
+	var highestMark int
+
+	for _, mark := range students {
+		if mark > highestMark {
+			highestMark = mark
+		}
+	}
+	return highestMark
 
 }
