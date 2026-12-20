@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 )
 
 func main() {
@@ -21,6 +22,7 @@ func main() {
 
 	fmt.Println("highest mark", highestMark)
 	fmt.Println("Aerage number: ", average)
+	searhStudent(students)
 
 }
 
@@ -52,5 +54,29 @@ func findHighestMark(students map[string]int) int {
 		}
 	}
 	return highestMark
+
+}
+
+func searhStudent(students map[string]int) {
+	fmt.Print("enter a student name: ")
+	var name string
+	fmt.Scan(&name)
+	for student, mark := range students {
+		if strings.EqualFold(student, name) {
+			fmt.Println(student, mark)
+			return
+		}
+
+	}
+	fmt.Println("student does not exist!")
+
+	// mark, exits := students[name]
+
+	// if exits {
+	// 	fmt.Println(name, mark)
+
+	// } else {
+	// 	fmt.Println(" students does not exist!")
+	// }
 
 }
