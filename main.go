@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"strings"
 )
 
 func main() {
@@ -20,8 +19,11 @@ func main() {
 
 	highestMark := findHighestMark(students)
 
+	lowestMark := findLowestMark(students)
 	fmt.Println("highest mark", highestMark)
 	fmt.Println("Aerage number: ", average)
+	fmt.Println("Lowest mark", lowestMark)
+
 	searhStudent(students)
 
 }
@@ -61,22 +63,45 @@ func searhStudent(students map[string]int) {
 	fmt.Print("enter a student name: ")
 	var name string
 	fmt.Scan(&name)
-	for student, mark := range students {
-		if strings.EqualFold(student, name) {
-			fmt.Println(student, mark)
-			return
-		}
+	// for student, mark := range students {
+	// 	if strings.EqualFold(student, name) {
+	// 		fmt.Println(student, mark)
+	// 		return
+	// 	}
 
-	}
-	fmt.Println("student does not exist!")
-
-	// mark, exits := students[name]
-
-	// if exits {
-	// 	fmt.Println(name, mark)
-
-	// } else {
-	// 	fmt.Println(" students does not exist!")
 	// }
+	// fmt.Println("student does not exist!")
+
+	mark, exits := students[name]
+
+	if exits {
+		fmt.Println(name, mark)
+
+	} else {
+		fmt.Println(" students does not exist!")
+	}
+
+}
+
+func findLowestMark(students map[string]int) int {
+
+	markArr := []int{}
+
+	i := 0
+
+	for _, mark := range students {
+		markArr = append(markArr, mark)
+		i++
+	}
+
+	lowestMark := markArr[0]
+
+	for _, mark := range markArr {
+		if mark < lowestMark {
+			lowestMark = mark
+		}
+	}
+
+	return lowestMark
 
 }
