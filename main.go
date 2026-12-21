@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 )
 
 func main() {
@@ -75,10 +76,19 @@ func searhStudent(students map[string]int) {
 	// }
 	// fmt.Println("student does not exist!")
 
-	mark, exits := students[name]
+	name = strings.ToLower(name)
+
+	normalizedStudents := make(map[string]string)
+
+	for student := range students {
+		normalizedStudents[strings.ToLower(student)] = student
+	}
+
+	originalName, exits := normalizedStudents[name]
 
 	if exits {
-		fmt.Println(name, mark)
+		fmt.Println("students: ", originalName)
+		fmt.Println("mark", students[originalName])
 
 	} else {
 		fmt.Println(" students does not exist!")
