@@ -20,9 +20,13 @@ func main() {
 	highestMark := findHighestMark(students)
 
 	lowestMark := findLowestMark(students)
+
+	passCount := countPass(students)
+
 	fmt.Println("highest mark", highestMark)
 	fmt.Println("Aerage number: ", average)
 	fmt.Println("Lowest mark", lowestMark)
+	fmt.Println("pass students", passCount)
 
 	searhStudent(students)
 
@@ -41,14 +45,13 @@ func getAverage(students map[string]int) float64 {
 		sum += mark
 	}
 
-	average := sum / len(students)
-	return float64(average)
+	return float64(sum) / float64(len(students))
 
 }
 
 func findHighestMark(students map[string]int) int {
 
-	var highestMark int
+	highestMark := -1
 
 	for _, mark := range students {
 		if mark > highestMark {
@@ -104,4 +107,16 @@ func findLowestMark(students map[string]int) int {
 
 	return lowestMark
 
+}
+
+func countPass(students map[string]int) int {
+
+	count := 0
+
+	for _, mark := range students {
+		if mark >= 50 {
+			count++
+		}
+	}
+	return count
 }
